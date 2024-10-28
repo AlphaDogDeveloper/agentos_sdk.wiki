@@ -87,6 +87,13 @@ Published Topics
 
 | Field | Type | Unit | Description |
 | --- | --- | --- | --- |
+| header | std_msgs/Header | N/A | header |
+| status | [ros_alphadog/BodyStatus](#ros_alphadogbodystatus) | N/A | the body status of the robot dog |
+
+###### ros_alphadog/BodyStatus
+
+| Field | Type | Unit | Description |
+| --- | --- | --- | --- |
 | x | float32 | m | x-coordinate of the robot dog's body center relative to the initial position |
 | y | float32 | m | y-coordinate of the robot dog's body center relative to the initial position |
 | z | float32 | m | Height of the robot dog's body center above the ground (average height of the feet) |
@@ -103,17 +110,74 @@ Published Topics
 | ay | float32 | m/(s^2) | Lateral acceleration |
 | az | float32 | m/(s^2) | Vertical acceleration |
 
+##### ros_alphadog/FootStatus
+
+| Field | Type | Unit | Description |
+| --- | --- | --- | --- |
+| x | float32 | m | x-coordinate of the foot relative to the initial position of the robot dog |
+| y | float32 | m | y-coordinate of the foot relative to the initial position of the robot dog |
+| z | float32 | m | Height of the robot dog body center from the ground (average height of the foot center) |
+| vx | float32 | m/s | Velocity of the foot in the x-direction |
+| vy | float32 | m/s | Velocity of the foot in the y-direction |
+| vz | float32 | m/s | Velocity of the foot in the vertical direction |
+| contact | float32 | N/A | Probability of contact between the foot and the ground or other objects, ranging from [0.0, 1.0] |
+| ext_force_x | float32 | N | Estimated external force acting on the foot in the x-direction |
+| ext_force_y | float32 | N | Estimated external force acting on the foot in the y-direction |
+| ext_force_z | float32 | N | Estimated external force acting on the foot in the vertical direction |
+
+##### ros_alphadog/JointStatus
+
+| Field | Type | Unit | Description |
+| --- | --- | --- | --- |
+| q | float32 | rad | Joint angle position |
+| qd | float32 | rad/s | Joint angular velocity |
+| tau | float32 | N·m | Joint torque |
+| kp | float32 | N·m/rad | Joint position gain |
+| kd | float32 | N·m/(rad/s) | Joint velocity gain |
+| alarm | int32 | N/A | Joint alarm, 0 indicates normal |
+| temperature | int32 | centigrade | Joint temperature |
+| status | int8 | N/A | Joint status code, 0 indicates disconnection, 1 indicates normal |
+
+###### ros_alphadog/LegStatus
+
+| Field | Type | Unit | Description |
+| --- | --- | --- | --- |
+| foot | [ros_alphadog/FootStatus](#ros_alphadogfootstatus) | N/A | Status information of the foot at the end of this leg |
+| joints | [ros_alphadog/JointStatus](#ros_alphadogjointstatus)[] | N/A | Status information of each joint in this leg, with the order being [hip joint, thigh joint, calf joint] |
+
+###### ros_alphadog/RobotStatus
+
+| Field | Type | Unit | Description |
+| --- | --- | --- | --- |
+| body | [ros_alphadog/BodyStatus](#ros_alphadogbodystatus) | N/A | Status information of the robot dog body |
+| legs | [ros_alphadog/LegStatus](#ros_alphadoglegstatus)[] | N/A | Status information of each leg of the robot dog |
+| estop | int32 | N/A | Emergency stop status, refer to  [EStop Status](http://gitlab.weilan.iot/agent/agentos_sdk/-/wikis/运动控制参数#estop-状态) |
+| current | float32 | A | Estimated input current |
 
 ###### ros_alphadog/RobotCtrlStatusStamped
 
 | Field | Type | Unit | Description |
 | --- | --- | --- | --- |
-| current_status | [ros_alphadog/RobotStatus](#ros_alphadogbodystatusstamped) | N/A | The current status of the robot dog |
-| desired_status | [ros_alphadog/RobotStatus](#ros_alphadogbodystatusstamped) | N/A | The expected target status of the robot dog |
+| header | std_msgs/Header | N/A | header |
+| status | [ros_alphadog/RobotCtrlStatus](#ros_alphadogrobotctrlstatus) | N/A | all status information related to the robot dog's motion control |
+
+###### ros_alphadog/RobotCtrlStatus
+
+| Field | Type | Unit | Description |
+| --- | --- | --- | --- |
+| current_status | [ros_alphadog/RobotStatus](#ros_alphadogrobotstatus) | N/A | The current status of the robot dog |
+| desired_status | [ros_alphadog/RobotStatus](#ros_alphadogrobotstatus) | N/A | The expected target status of the robot dog |
 | error | uint64 | N/A | A mask composed of [error codes](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#错误码) |
 | warning | uint64 | N/A | A mask composed of [warning codes](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#警告码) |
 
 ###### ros_alphadog/DogCtrlStateStamped
+
+| Field | Type | Unit | Description |
+| --- | --- | --- | --- |
+| header | std_msgs/Header | N/A | header |
+| state | [ros_alphadog/DogCtrlState](#ros_alphadogdogctrlstate) | N/A | the current control status of the robot dog |
+
+###### ros_alphadog/DogCtrlState
 
 | Field | Type | Unit | Description |
 | --- | --- | --- | --- |
