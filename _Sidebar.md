@@ -1,0 +1,8 @@
+* [安装指南](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/home)
+* [技能的调用和控制](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/技能的调用和控制)
+* [技能列表及使用介绍](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/技能列表及使用介绍)
+* [常见问题与解答](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/常见问题与解答)
+* [Installation Guide](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Home_en)
+* [Skill Invocation and Control](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Skill_Invocation_and_Control)
+* [Skill List and Usage Introduction](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Skill_List_and_Usage)
+* [FAQ](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Q&A)
