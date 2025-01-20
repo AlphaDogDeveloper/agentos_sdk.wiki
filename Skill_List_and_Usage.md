@@ -236,8 +236,7 @@ execute args
 | -------------- | -------------- | -------------- |-------------- |
 | action_id | int | 1 | Action ID. See [Action List](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Action_List) for details |
 
-!!! note ""
-    **Note**: Get the robot dog's supported actions: `rostopic echo /agent_skill/do_action/ext_actions`
+**Note**: To get the robot dog's supported actions: `rostopic echo /agent_skill/do_action/ext_actions`
 
 Example for lie down: 
 
@@ -505,8 +504,7 @@ execute args
 | -------------- | -------------- | -------------- |-------------- |
 | behavior | string | shake_self | Name of the behavior. Refer to the [behavior list](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/behavior_list) |
 
-!!! note ""
-    **Note**: Get the robot dog's supported behaviors: `rostopic echo /agent_skill/do_dog_behavior/dog_behaviors`
+**Note**: To get the robot dog's supported behaviors: `rostopic echo /agent_skill/do_dog_behavior/dog_behaviors`
 
 Example, make the dog shake itself：
 
