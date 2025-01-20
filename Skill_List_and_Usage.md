@@ -151,7 +151,7 @@ Published Topics
 | --- | --- | --- | --- |
 | body | [ros_alphadog/BodyStatus](#ros_alphadogbodystatus) | N/A | Status information of the robot dog body |
 | legs | [ros_alphadog/LegStatus](#ros_alphadoglegstatus)[] | N/A | Status information of each leg of the robot dog |
-| estop | int32 | N/A | Emergency stop status, refer to  [EStop Status](http://gitlab.weilan.iot/agent/agentos_sdk/-/wikis/运动控制参数#estop-状态) |
+| estop | int32 | N/A | Emergency stop states, refer to  [EStop States](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#estop-states) |
 | current | float32 | A | Estimated input current |
 
 ###### ros_alphadog/RobotCtrlStatusStamped
@@ -167,8 +167,8 @@ Published Topics
 | --- | --- | --- | --- |
 | current_status | [ros_alphadog/RobotStatus](#ros_alphadogrobotstatus) | N/A | The current status of the robot dog |
 | desired_status | [ros_alphadog/RobotStatus](#ros_alphadogrobotstatus) | N/A | The expected target status of the robot dog |
-| error | uint64 | N/A | A mask composed of [error codes](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#错误码) |
-| warning | uint64 | N/A | A mask composed of [warning codes](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#警告码) |
+| error | uint64 | N/A | A mask composed of [error codes](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#error-codes) |
+| warning | uint64 | N/A | A mask composed of [warning codes](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#warning-codes) |
 
 ###### ros_alphadog/DogCtrlStateStamped
 
@@ -181,15 +181,15 @@ Published Topics
 
 | Field | Type | Unit | Description |
 | --- | --- | --- | --- |
-| error | uint64 | N/A | A mask composed of [error codes](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#错误码) |
-| warning | uint64 | N/A | A mask composed of [warning codes](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#警告码) |
-| estop | int32 | N/A | A mask composed of [EStop status](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#estop-状态) |
-| user_mode | int32 | N/A | [User Mode](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#用户模式) |
-| controller_type | int32 | N/A | [Controller Type](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#遥控器类型) |
-| action | int32 | N/A | [Action ID](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/动作列表) |
-| motion_mode | int32 | N/A | [The mode of motion control](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#运动控制模式) |
+| error | uint64 | N/A | A mask composed of [error codes](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#error-codes) |
+| warning | uint64 | N/A | A mask composed of [warning codes](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#warning-codes) |
+| estop | int32 | N/A | A mask composed of [EStop status](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#estop-states) |
+| user_mode | int32 | N/A | [User Mode](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#user-modes) |
+| controller_type | int32 | N/A | [Controller Type](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#controller-types) |
+| action | int32 | N/A | [Action ID](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Action_List) |
+| motion_mode | int32 | N/A | [The mode of motion control](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#motion-control-modes) |
 | velocity_controller | int32 | N/A | Controller type for speed control |
-| gait | int32 | N/A | [gait](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/运动控制参数#运动步态) |
+| gait | int32 | N/A | [gait](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#motion-gaits) |
 | standing | bool | N/A | Whether the robot dog is currently in a four-legged standing position |
 
 
@@ -201,7 +201,7 @@ Published Topics
 
 | Topic | Purpose | Message Definition |
 | --- | --- | --- |
-| /alpha_livestream/grabber/image | The image captured by the camera | [sensor_msgs/CompressedImage](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/CompressedImage.html) |
+| /alpha_livestream/grabber/image/compressed | The image captured by the camera | [sensor_msgs/CompressedImage](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/CompressedImage.html) |
 | /alpha_camera/uvc_camera/camera_info | Camera parameters | [sensor_msgs/CameraInfo](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/CameraInfo.html) |
 
 [&uarr;Go Back](#basic-skills)
@@ -235,6 +235,9 @@ execute args
 | Field | Type | Example | Description |
 | -------------- | -------------- | -------------- |-------------- |
 | action_id | int | 1 | Action ID. See [Action List](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Action_List) for details |
+
+!!! note ""
+    **Note**: Get the robot dog's supported actions: `rostopic echo /agent_skill/do_action/ext_actions`
 
 Example for lie down: 
 
@@ -501,6 +504,9 @@ execute args
 | Field | Type | Example | Description |
 | -------------- | -------------- | -------------- |-------------- |
 | behavior | string | shake_self | Name of the behavior. Refer to the [behavior list](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/behavior_list) |
+
+!!! note ""
+    **Note**: Get the robot dog's supported behaviors: `rostopic echo /agent_skill/do_dog_behavior/dog_behaviors`
 
 Example, make the dog shake itself：
 

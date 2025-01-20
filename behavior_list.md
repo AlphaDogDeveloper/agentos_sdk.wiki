@@ -1,151 +1,155 @@
-| 名称 | 描述 |
+| Name | Description |
 | --- | --- |
-confused | 蒙
-confused_again | 蒙2
-recovery_balance_stand | 恢复平衡站立
-recovery_balance_stand_high | 恢复平衡站立高站姿
-force_recovery_balance_stand | 解除运动控制保护并恢复平衡站立
-force_recovery_balance_stand_high | 解除运动控制保护并恢复平衡站立高站姿
-recovery_dance_stand | 恢复正常站姿
-recovery_dance_stand_high | 恢复高站姿
-recovery_dance_stand_pose | 恢复正常站姿，包括腿的位置
-recovery_dance_stand_high_pose | 恢复高站姿，包括腿的位置
-recovery_stand_pose | 恢复平衡站立正常站姿，包括腿的位置
-recovery_stand_high_pose | 恢复平衡站立高站姿，包括腿的位置
-eyes_blink | 眨眼
-wait | 等一等
-cute | 卖个萌
-cute_2 | 撒娇
-puppy_eye | 大眼萌
-enjoy_touch | 享受抚摸
-very_enjoy | 非常享受
-eager | 心急
-excited_2 | 激动2
-excited | 激动
-get_up | 起床
-get_up_front_strech
-attacked | 撞疼了
-hard_attacked | 惨
-calm_down | 淡定
-crawl | 匍匐前进
-stand_at_ease | 稍息
-rest | 休息
-feel_sleepy | 犯困
-do_sleep_with_charge | 睡觉表情
-sleep | 睡觉
-keep_sleep | 继续睡觉
-do_explore_emoj | 探索表情
-watchdog | 看门
-wake_up | 醒来
-yawn | 打哈欠
-yawn_2 | 打哈欠2
-yawn_3 | 打哈欠3
-cry | 哭泣
-nav_stuck_cry
-lie_on_elbow_with_cry
-express_affection | express_affection
-bark-1 | 叫
-bark-2
-bark-5
-warn | 凶一个
-dizzy | 头晕
-shake_self | 抖一抖
-explore_road_yaw
-explore_road_roll
-search_env_roll
-search_env_roll_with_bark
-search_env_yaw
-search_env_yaw_with_bark
-sniff_left
-sniff_right
-search_tag
-cliff_step_back
-cliff_step_idle
-sphinx_lie
-check_fl_leg
-check_fr_leg
-rotate-and-pee | 转身尿尿
-pee | 原地尿尿
-warn_initial_pose
-feel_too_cold | 感觉太冷
-feel_cold
-feel_too_hot
-feel_hot | 感觉热
-dance_in_place | 原地跳舞
-look_around_5
-look_around_6
-look_around_7
-sniff_ahead_3 | 闻闻前面3
-sniff_ahead | 闻闻前面(喜欢)
-stick | 贴贴
-call_remote
-call_remote_silent
-call_remote_accepted
-call_remote_timeout
-call_remote_rejected
-call_local
-call_local_silent
-call_local_accepted
-hello
-shake_hand
-wave_hand
-clap_hand
-shit
-enjoy_music
-warn_home_not_found
-warn_home_nav_failure
-listen
-think
-talk
-self_introduce
-hello_activated
-ask_for_looking_around
-notify_walking_around
-rest_with_charging_require
-lie_down_without_emoj
-rest_with_distress
-rest_silently_with_distress
-ask_for_charge
-chase_tail
-push_up
-bow
-rub_eyes
-activated_boring
-do_rest1
-do_rest2
-do_rest3
-rest_with_relocalization
-general_blessing
-da_nian_san_shi
-zheng_yue_chu_yi_1
-zheng_yue_chu_yi_2
-lion_dance | 舞狗
-zheng_yue_chu_wu
-yuan_xiao_jie
-attract_owner_attention
-introduction_rap | rap 自我介绍
-prepare_video_and_audio
-alert_during_guard
-stand_at_attention | 立正
-short_fart | 放小屁
-long_fart | 放大屁
-asking_for_play | 邀请一起玩
-charge_no_move
-speakless | 狗都无语
-the_poor_dog | 可怜巴巴
-bark_bark | 纸老虎狗
-wave_hands
-alert_during_bad_dog_mode
-nod_off | 打瞌睡
-be_sleepy | 困鼠
-sniff_alert_in_bad_dog_mode
-alert_in_bad_dog_mode
-rotate_and_pee_in_bad_dog_mode
-pee_in_bad_dog_mode
-look_around_in_bad_dog_mode
-sleep_then_wake_up
-flex_muscles
-panamera_dance
-recovery_dance_stand_high_in_bad_dog_mode
-recovery_dance_stand_high_pose_in_bad_dog_mode
-sniff_alert_during_guard
+confused | Confused
+confused_again | Confused Again
+recovery_balance_stand | Recover Balance Stand
+recovery_balance_stand_high | Recover Balance Stand High Posture
+force_recovery_balance_stand | Disable Motion Control Protection and Recover Balance Stand
+force_recovery_balance_stand_high | Disable Motion Control Protection and Recover Balance Stand High Posture
+recovery_dance_stand | Recover Normal Standing Posture
+recovery_dance_stand_high | Recover High Standing Posture
+recovery_dance_stand_pose | Recover Normal Standing Posture Including Leg Position
+recovery_dance_stand_high_pose | Recover High Standing Posture Including Leg Position
+recovery_stand_pose | Recover Balance Standing Normal Posture Including Leg Position
+recovery_stand_high_pose | Recover Balance Standing High Posture Including Leg Position
+eyes_blink | Blink Eyes
+wait | Wait
+cute | Act Cute
+cute_2 | Act Coquettish
+puppy_eye | Puppy Eyes
+enjoy_touch | Enjoy Petting
+very_enjoy | Really Enjoying
+eager | Eager
+excited_2 | Excited 2
+excited | Excited
+get_up | Wake Up
+get_up_front_strech | Stretch Before Getting Up
+attacked | Hit and Hurt
+hard_attacked | Severely Hurt
+calm_down | Stay Calm
+crawl | Crawl Forward
+stand_at_ease | Stand at Ease
+rest | Rest
+feel_sleepy | Feeling Sleepy
+do_sleep_with_charge | Sleeping Expression
+sleep | Sleep
+keep_sleep | Continue Sleeping
+do_explore_emoj | Exploring Expression
+watchdog | Guard Dog
+wake_up | Wake Up
+yawn | Yawn
+yawn_2 | Yawn 2
+yawn_3 | Yawn 3
+cry | Cry
+nav_stuck_cry | Navigation Stuck Crying
+lie_on_elbow_with_cry | Lying Down Crying
+express_affection | Express Affection
+bark-1 | Bark
+bark-2 | Bark 2
+bark-5 | Bark 5
+warn | Growl
+dizzy | Dizzy
+shake_self | Shake Off
+explore_road_yaw | Look Left and Right to Explore Road
+explore_road_roll | Roll to Explore Road
+search_env_roll | Roll to Search Environment
+search_env_roll_with_bark | Roll and Bark to Search Environment
+search_env_yaw | Look Left and Right to Search Environment
+search_env_yaw_with_bark | Look Left and Right and Bark to Search Environment
+sniff_left | Sniff Left
+sniff_right | Sniff Right
+search_tag | Search Tag
+cliff_step_back | Step Back from Cliff
+cliff_step_idle | Idle at Cliff
+sphinx_lie | Sphinx Lying Position
+check_fl_leg | Check Front Left Leg
+check_fr_leg | Check Front Right Leg
+rotate-and-pee | Turn and Pee
+pee | Pee in Place
+warn_initial_pose | Warning Initial Pose
+feel_too_cold | Feel Too Cold
+feel_cold | Feel Cold
+feel_too_hot | Feel Too Hot
+feel_hot | Feel Hot
+dance_in_place | Dance in Place
+look_around_5 | Look Around 5
+look_around_6 | Look Around 6
+look_around_7 | Look Around 7
+sniff_ahead_3 | Sniff Forward 3
+sniff_ahead | Sniff Forward (Like)
+stick | Cuddle
+back_flip | Back Flip
+front_flip | Front Flip
+left_flip | Left Flip
+right_flip | Right Flip
+call_remote | Remote Call
+call_remote_silent | Silent Remote Call
+call_remote_accepted | Remote Call Accepted
+call_remote_timeout | Remote Call Timeout
+call_remote_rejected | Remote Call Rejected
+call_local | Local Call
+call_local_silent | Silent Local Call
+call_local_accepted | Local Call Accepted
+hello | Say Hello
+shake_hand | Shake Hands
+wave_hand | Wave Hand
+clap_hand | Clap Hands
+shit | Defecate
+enjoy_music | Enjoy Music
+warn_home_not_found | Home Not Found Warning
+warn_home_nav_failure | Home Navigation Failure Warning
+listen | Listen
+think | Think
+talk | Talk
+self_introduce | Self Introduction
+hello_activated | Activated Greeting
+ask_for_looking_around | Request to Look Around
+notify_walking_around | Notify Walking Around
+rest_with_charging_require | Rest Needing Charging
+lie_down_without_emoj | Lie Down Without Expression
+rest_with_distress | Rest with Distress
+rest_silently_with_distress | Rest Silently with Distress
+ask_for_charge | Request Charging
+chase_tail | Chase Tail
+push_up | Push-up
+bow | Bow
+rub_eyes | Rub Eyes
+activated_boring | Activated Bored
+do_rest1 | Rest 1
+do_rest2 | Rest 2
+do_rest3 | Rest 3
+rest_with_relocalization | Rest with Relocalization
+general_blessing | General Blessing
+da_nian_san_shi | New Year's Eve
+zheng_yue_chu_yi_1 | First Day of Lunar New Year 1
+zheng_yue_chu_yi_2 | First Day of Lunar New Year 2
+lion_dance | Dog Dance
+zheng_yue_chu_wu | Fifth Day of Lunar New Year
+yuan_xiao_jie | Lantern Festival
+attract_owner_attention | Attract Owner's Attention
+introduction_rap | Introduction Rap
+prepare_video_and_audio | Prepare Video and Audio
+alert_during_guard | Alert During Guard
+stand_at_attention | Stand at Attention
+short_fart | Short Fart
+long_fart | Long Fart
+asking_for_play | Invite to Play
+charge_no_move | Charging No Movement
+speakless | Speechless Dog
+the_poor_dog | Poor Dog
+bark_bark | Paper Tiger Dog
+wave_hands | Wave Hands
+alert_during_bad_dog_mode | Alert During Bad Dog Mode
+nod_off | Doze Off
+be_sleepy | Sleepy Mouse
+sniff_alert_in_bad_dog_mode | Sniff Alert in Bad Dog Mode
+alert_in_bad_dog_mode | Alert in Bad Dog Mode
+rotate_and_pee_in_bad_dog_mode | Turn and Pee in Bad Dog Mode
+pee_in_bad_dog_mode | Pee in Bad Dog Mode
+look_around_in_bad_dog_mode | Look Around in Bad Dog Mode
+sleep_then_wake_up | Sleep Then Wake Up
+flex_muscles | Show Off Muscles
+panamera_dance | Panamera Dance
+recovery_dance_stand_high_in_bad_dog_mode | Recover High Stand in Bad Dog Mode
+recovery_dance_stand_high_pose_in_bad_dog_mode | Recover High Stand Pose in Bad Dog Mode
+sniff_alert_during_guard | Sniff Alert During Guard

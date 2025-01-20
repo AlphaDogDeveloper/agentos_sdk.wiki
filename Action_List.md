@@ -1,117 +1,119 @@
-|    ID     |    名称    |    描述    |
+|    ID     |    Name    |    Description    |
 | --------- | --------- | ---------- |
-|0|BOOT_UP / ESTOP|启动、EStop、待机。所有执行器进入未使能状态|
-|1|WAKE_UP|从 EStop 状态唤醒|
-|2|GET_DOWN|趴下|
-|3|RECOVERY_STAND|（从翻倒的状态）恢复站立|
-|4|MOVE|准备移动|
-|5|SIT|坐立|
-|6|SOFT_STOP|缓慢地趴下|
-|16|STAND_ON_FOUR_LEGS|四腿站立|
-|17|STAND_ON_THREE_LEGS|三腿站立|
-|18|STAND_ON_TWO_LEGS|两腿站立|
-|273|SWAY|保持身体左右摇摆|
-|513|PEE|模仿撒尿动作|
-|514|SHAKE_HAND|做出挥手动作|
-|515|KNOCK|做出敲门动作|
-|516|KICK|做出踢球动作|
-|517|MANIPULATE |单腿操纵。自由腿的目标轨迹使用世界坐标系|
-|518|LIFT_LEG|摆腿动作。自由腿的目标轨迹使用关节坐标系|
-|545|COAX|做出撒娇动作|
-|625|DYNAMIC_DANCE |支持参数配置的舞蹈动作|
-|1792|JOINTS_ACTION|关节动作|
-|1795|sprawl|趴着拉伸四肢|
-|20481|shake_self|抖一抖身体|
-|20482|fast_rotate|快速转一圈|
-|20483|wag_tail|摇一摇尾巴|
-|20484|prostrate|匍匐|
-|20485|eager|激动|
-|20486|ask_for_play|邀请玩耍|
-|20487|enjoy_being_touched|被抚摸时的反应|
-|20488|sniff_left|嗅嗅左边|
-|20489|sniff_right|嗅嗅右边|
-|20490|rear_strech|伸懒腰拉伸后腿|
-|20491|front_strech|伸懒腰拉伸前腿|
-|20492|sphinx_lie|趴坐|
-|20493|sphinx_left_lie|靠左侧趴|
-|20494|sphinx_right_lie|靠右侧趴|
-|20495|left_side_lie|靠左侧躺|
-|20496|check_front_leg|检查前腿|
-|20497|check_fr_leg||
-|20498|check_fl_leg||
-|20499|explore_road_yaw||
-|20500|explore_road_roll||
-|20501|search_env_yaw||
-|20502|search_env_roll||
-|20503|front_rear_strech|伸懒腰|
-|20504|push_up|俯卧撑|
-|20505|nod_head|点头|
-|20506|  |摇头|
-|20507|nod_head_twice|点两次头|
-|20508|shake_head_twice|摇两次头|
-|20509|shit|拉屎|
-|20510|bow|鞠躬|
-|20511|stand_at_ease|稍息|
-|20512|confused|懵|
-|20513|bark|叫一声|
-|20514|swim|（趴在地上）游泳|
-|20515|rub_eyes|揉揉眼睛|
-|20516|point_to_sky_left|指向左边的天空|
-|20517|point_to_sky_right|指向右边的天空|
-|20518|sniff_left_slow||
-|20519|sniff_right_slow||
-|20520|push_ahead|向前推|
-|20521|look_around|上下左右看看|
-|20522|look_around_2|上下左右看看|
-|20523|look_around_3|上下左右看看|
-|20524|step_forward|向前走一步|
-|20525|rotate_180|顺时针（仰视）旋转180度|
-|20526|rotate_-180|逆时针（仰视）旋转180度|
-|20527|search_tag||
-|20528|step_back|向后走一步|
-|20529|dance_4x1500|跳舞|
-|20530|cute|撒娇|
-|20531|stick|贴贴|
-|20532|sniff_ahead|闻闻前面|
-|20533|sniff_ahead_3|闻闻前面（3次）|
-|20534|affection|喜欢|
-|20535|look_around_5||
-|20536|look_around_6||
-|20537|look_around_7||
-|20538|body_tag_search||
-|20539|think|思考|
-|20540|chatting|（聊天时）仰头缓慢摇尾巴|
-|20541|shake_hand_2|握手|
-|20542|wave_hand|挥手|
-|20543|clap_hand|击掌|
-|20544|chatting__1|chatting动作的第一段准备动作|
-|20545|chatting__2|chatting动作的第二段重复动作|
-|20549|affection_7s|身体左右摆动6组|
-|20551|pee_2|尿尿|
-|20553|lion_dance|舞狗舞蹈动作|
-|20554|wait_for_praise|仰头摇尾巴|
-|20555|lucky_cat_1|招财狗动作（坐）|
-|20556|lucky_cat_2|招财狗动作（站）|
-|20557|drama_hearing|左右侧身听|
-|20560|||
-|20561|sway_front_back|前后轻微摇摆|
-|20562|front_strech_without_modelscale||
-|20563|nod_with_beats|轻微有节奏感的点头|
-|20564|joy_walk|俏皮的小踏步+摇头晃脑|
-|20565|head_up_down|先轻微抬头，再低头（配合distress表情用的）|
-|20566|dance_with_beats|跳舞，节奏跟着introduction_rap来(8拍)|
-|20567|shoulder_dance|肩膀分别向左右扭动4次|
-|20568|dance_with_beatsx4|跳舞，节奏跟着introduction_rap来（4拍）|
-|20569|be_sleepy|打瞌睡（直接睡）|
-|20570|flex_muscles|左右活动手臂|
-|20571|stand_at_attention|立正|
-|20572|nod_off|打瞌睡|
-|20573|long_fart|翘屁股放长屁|
-|20574|short_fart|翘屁股放短屁|
-|20575|sniff_up|头朝上闻一闻|
-|20576|bark_bark|低姿态吠叫|
-|20736|stand|站立不动|
-|20737|recovery_pose|调整站姿|
-|20738|half_sit|半趴着|
-|20739|lie_on_elbows|调整脚位置后半趴着|
-|20740|stand_high|高姿态站立|
+|0|BOOT_UP / ESTOP|Boot up, EStop, standby. All actuators enter disabled state|
+|1|WAKE_UP|Wake up from EStop state|
+|2|GET_DOWN|Lie down|
+|3|RECOVERY_STAND|Recover standing (from fallen state)|
+|4|MOVE|Prepare to move|
+|5|SIT|Sit|
+|6|SOFT_STOP|Slowly lie down|
+|16|STAND_ON_FOUR_LEGS|Stand on four legs|
+|17|STAND_ON_THREE_LEGS|Stand on three legs|
+|18|STAND_ON_TWO_LEGS|Stand on two legs|
+|273|SWAY|Keep body swaying left and right|
+|513|PEE|Imitate urinating action|
+|514|SHAKE_HAND|Wave hand action|
+|515|KNOCK|Knocking action|
+|516|KICK|Kicking action|
+|517|MANIPULATE|Single leg manipulation. Free leg trajectory uses world coordinate system|
+|518|LIFT_LEG|Leg lifting action. Free leg trajectory uses joint coordinate system|
+|545|COAX|Acting coy|
+|625|DYNAMIC_DANCE|Configurable dance moves|
+|1792|JOINTS_ACTION|Joint actions|
+|1795|sprawl|Stretch limbs while lying down|
+|20481|shake_self|Shake body|
+|20482|fast_rotate|Quick spin|
+|20483|wag_tail|Wag tail|
+|20484|prostrate|Prostrate|
+|20485|eager|Show excitement|
+|20486|ask_for_play|Invite to play|
+|20487|enjoy_being_touched|React to being petted|
+|20488|sniff_left|Sniff left|
+|20489|sniff_right|Sniff right|
+|20490|rear_strech|Stretch and extend hind legs|
+|20491|front_strech|Stretch and extend front legs|
+|20492|sphinx_lie|Lie like a sphinx|
+|20493|sphinx_left_lie|Lie on left side like a sphinx|
+|20494|sphinx_right_lie|Lie on right side like a sphinx|
+|20495|left_side_lie|Lie on left side|
+|20496|check_front_leg|Check front leg|
+|20497|check_fr_leg|Check front right leg|
+|20498|check_fl_leg|Check front left leg|
+|20499|explore_road_yaw|Explore left and right|
+|20500|explore_road_roll|Explore up and down|
+|20501|search_env_yaw|Search environment left and right|
+|20502|search_env_roll|Search environment up and down|
+|20503|front_rear_strech|Full body stretch|
+|20504|push_up|Push-up|
+|20505|nod_head|Nod head|
+|20506|shake_head|Shake head|
+|20507|nod_head_twice|Nod head twice|
+|20508|shake_head_twice|Shake head twice|
+|20509|shit|Defecate|
+|20510|bow|Bow|
+|20511|stand_at_ease|Stand at ease|
+|20512|confused|Show confusion|
+|20513|bark|Bark once|
+|20514|swim|Swimming motion (while lying down)|
+|20515|rub_eyes|Rub eyes|
+|20516|point_to_sky_left|Point to left sky|
+|20517|point_to_sky_right|Point to right sky|
+|20518|sniff_left_slow|Slowly sniff left|
+|20519|sniff_right_slow|Slowly sniff right|
+|20520|push_ahead|Push forward|
+|20521|look_around|Look around|
+|20522|look_around_2|Look around variation 2|
+|20523|look_around_3|Look around variation 3|
+|20524|step_forward|Step forward|
+|20525|rotate_180|Rotate 180 degrees clockwise (looking up)|
+|20526|rotate_-180|Rotate 180 degrees counterclockwise (looking up)|
+|20527|search_tag|Search for tag|
+|20528|step_back|Step backward|
+|20529|dance_4x1500|Dance|
+|20530|cute|Act cute|
+|20531|stick|Nuzzle|
+|20532|sniff_ahead|Sniff forward|
+|20533|sniff_ahead_3|Sniff forward (3 times)|
+|20534|affection|Show affection|
+|20535|look_around_5|Look around variation 5|
+|20536|look_around_6|Look around variation 6|
+|20537|look_around_7|Look around variation 7|
+|20538|body_tag_search|Body tag search|
+|20539|think|Think|
+|20540|chatting|Look up and slowly wag tail (while chatting)|
+|20541|shake_hand_2|Shake hands|
+|20542|wave_hand|Wave hand|
+|20543|clap_hand|High five|
+|20544|chatting__1|First preparation phase of chatting action|
+|20545|chatting__2|Second repeating phase of chatting action|
+|20549|affection_7s|Body sway 6 sets|
+|20551|pee_2|Urinate|
+|20553|lion_dance|Dog dance moves|
+|20554|wait_for_praise|Look up and wag tail|
+|20555|lucky_cat_1|Lucky dog action (sitting)|
+|20556|lucky_cat_2|Lucky dog action (standing)|
+|20557|drama_hearing|Listen by turning left and right|
+|20560|reserve|Reserved action|
+|20561|sway_front_back|Gentle front-back sway|
+|20562|front_strech_without_modelscale|Front leg stretch without scaling|
+|20563|nod_with_beats|Rhythmic slight head nodding|
+|20564|joy_walk|Playful small steps with head movement|
+|20565|head_up_down|Slight head lift then lower (for distress expression)|
+|20566|dance_with_beats|Dance following introduction rap rhythm (8 beats)|
+|20567|shoulder_dance|Shoulder twist left and right 4 times|
+|20568|dance_with_beatsx4|Dance following introduction rap rhythm (4 beats)|
+|20569|be_sleepy|Fall asleep (direct)|
+|20570|flex_muscles|Move arms left and right|
+|20571|stand_at_attention|Stand at attention|
+|20572|nod_off|Doze off|
+|20573|long_fart|Long fart with raised bottom|
+|20574|short_fart|Short fart with raised bottom|
+|20575|sniff_up|Sniff upward|
+|20576|bark_bark|Low posture barking|
+|20736|stand|Stand still|
+|20737|recovery_pose|Adjust standing posture|
+|20738|half_sit|Half lying down|
+|20739|lie_on_elbows|Half lying down after adjusting foot position|
+|20740|stand_high|High posture standing|
+|20742|prepare_flip_x|Prepare for x-axis flip|
+|20743|prepare_flip_y|Prepare for y-axis flip|

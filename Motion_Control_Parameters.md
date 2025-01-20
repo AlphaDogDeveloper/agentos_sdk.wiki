@@ -1,157 +1,156 @@
 #### Motion Control Parameters
 
-You can set the following parameters by invoke `set_motion_params`:
+You can set the following parameters by invoking `set_motion_params`:
 
 | Field | Type | Unit | Description |
 | --- | --- | --- | --- |
-| user_mode | int32 | N/A | User mode, refer to [User Modes](#用户模式)。 |
-| gait | int32 | N/A | [极限模式](#用户模式)下行走时的步态，参考 [运动步态](#运动步态)。同时作用于所有遥控器。 |
-| swing_traj_type | int32 | N/A | 行走时的摆腿轨迹类型，参考 [摆腿轨迹类型](#摆腿轨迹类型) |
-| ground_model | int32 | N/A | 地面模型，参考 [地面模型](#地面模型). |
-| vx | float32 | m/s | 前后移动速度。向前为正。 |
-| vy | float32 | m/s | 左右移动速度。向左为正。 |
-| wz | float32 | rad/s | 旋转速度。绕竖直向上的轴（z轴）顺时针旋转为正。 |
-| roll | float32 | rad | 身体的横滚角度。 |
-| pitch | float32 | rad | 身体的俯仰角度。 |
-| yaw | float32 | rad | 身体的偏航角度。 |
-| body_tilt_x | float32 | m | 机器狗身体的前后偏移距离。向前为正。 |
-| body_tilt_y | float32 | m | 机器狗身体的左右偏移距离。向左为正。 |
-| body_height | float32 | m | 机器狗的身体高度。以四个脚落地时的平均高度为参考基准。 |
-| foot_height | float32 | m | 摆腿时的抬脚高度。 |
-| swing_duration | float32 | s | 腿的摆动周期，结合步态类型决定了步频。 |
-| friction | float32 | N/A | 机器狗足底和地面之间的摩擦系数。 |
-| scale_x | float32 | N/A | 支撑面 x 方向（机器狗身体前后方向）的大小缩放比例。默认不缩放，为 1。 |
-| scale_y | float32 | N/A | 支撑面 y 方向（机器狗身体左右方向）的大小缩放比例。默认不缩放，为 1。 |
-| free_leg | int32 | N/A | 在录制自定义动作时的自由腿的序号。 |
-| swaying_duration | float32 | s | 机器狗在做左右摇摆动作时的摇摆周期。 |
-| jump_distance | float32 | m | 向前跳跃距离。 |
-| jump_angle | float32 | rad | 跳跃旋转的角度。 |
-| decelerate_time | float32 | s | 3.0 | 0.0 | 86400.0 | 设置收到最后一个来自 ROS 的速度指令后多长时间后开始减速。单位是秒。 |
-| decelerate_duration | float32 | s | 3.0 | 0.0 | 86400.0 | 设置长时间收不到 ROS 速度指令后在多长时间内将速度指令逐渐降低至零。单位是秒。 |
-| velocity_decay | float32 | N/A | 设置指令速度的衰减比例。同时作用于所有遥控器。 |
-| collision_protect | int32 | N/A | 碰撞保护功能是否开启（开启：1，关闭：0）。 |
+| user_mode | int32 | N/A | User mode, refer to [User Modes](#user-modes). |
+| gait | int32 | N/A | Walking gait in [EXTREME mode](#user-modes), refer to [Motion Gaits](#motion-gaits). Affects all controllers simultaneously. |
+| swing_traj_type | int32 | N/A | Swing leg trajectory type while walking, refer to [Swing Trajectory Types](#swing-trajectory-types) |
+| ground_model | int32 | N/A | Ground model, refer to [Ground Models](#ground-models). |
+| vx | float32 | m/s | Forward/backward movement speed. Positive is forward. |
+| vy | float32 | m/s | Left/right movement speed. Positive is left. |
+| wz | float32 | rad/s | Rotation speed. Positive is clockwise rotation around vertical axis (z-axis). |
+| roll | float32 | rad | Body roll angle. |
+| pitch | float32 | rad | Body pitch angle. |
+| yaw | float32 | rad | Body yaw angle. |
+| body_tilt_x | float32 | m | Forward/backward body offset distance. Positive is forward. |
+| body_tilt_y | float32 | m | Left/right body offset distance. Positive is left. |
+| body_height | float32 | m | Robot body height. Referenced from average height when all four feet touch ground. |
+| foot_height | float32 | m | Foot lifting height during swing phase. |
+| swing_duration | float32 | s | Leg swing period, determines step frequency combined with gait type. |
+| friction | float32 | N/A | Friction coefficient between robot feet and ground. |
+| scale_x | float32 | N/A | Support surface scaling ratio in x direction (robot front/back). Default is 1 (no scaling). |
+| scale_y | float32 | N/A | Support surface scaling ratio in y direction (robot left/right). Default is 1 (no scaling). |
+| free_leg | int32 | N/A | Free leg index when recording custom actions. |
+| swaying_duration | float32 | s | Swaying period when robot performs left/right swaying motion. |
+| jump_distance | float32 | m | Forward jump distance. |
+| jump_angle | float32 | rad | Jump rotation angle. |
+| decelerate_time | float32 | s | Time to start deceleration after receiving last ROS velocity command. Unit is seconds. |
+| decelerate_duration | float32 | s | Duration to gradually reduce velocity to zero when no ROS velocity commands are received. Unit is seconds. |
+| velocity_decay | float32 | N/A | Command velocity decay ratio. Affects all controllers simultaneously. |
+| collision_protect | int32 | N/A | Collision protection enabled (1) or disabled (0). |
 
-#### 用户模式
+#### User Modes
 
-| ID | 名称 | 描述 |
+| ID | Name | Description |
 | --- | --- | --- |
-| 1 | EXTREME | 极限模式。手动操控，极限性能。 |
-| 2 | KIDS | 儿童模式。视觉辅助移动，安全、缓慢。 |
-| 3 | NORMAL | 普通模式。视觉辅助自动切换步态。 |
-| 4 | DANCE | 舞蹈模式。表演舞蹈动作。 |
-| 5 | QUIET | 比较安静的模式。视觉辅助移动，比较缓慢。 |
-| 6 | MUTE | 静音模式。静态步态移动。非常缓慢。 |
-| 7 | LONG_ENDURANCE | 长续航模式。仅支持在平坦路面上使用。 |
+| 1 | EXTREME | Extreme mode. Manual control, extreme performance. |
+| 2 | KIDS | Kids mode. Vision-assisted movement, safe and slow. |
+| 3 | NORMAL | Normal mode. Vision-assisted automatic gait switching. |
+| 4 | DANCE | Dance mode. Performs dance movements. |
+| 5 | QUIET | Quiet mode. Vision-assisted movement, relatively slow. |
+| 6 | MUTE | Mute mode. Static gait movement. Very slow. |
+| 7 | LONG_ENDURANCE | Long endurance mode. Only for use on flat surfaces. |
 
+#### Motion Gaits
 
-#### 运动步态
-
-| ID | 名称 | 描述 |
+| ID | Name | Description |
 | --- | --- | --- |
-| 0 | TROTTING | 对角步态。稳定性较好，速度适中。 |
-| 1 | TROTRUNNING | 对角奔跑步态。速度最快。 |
-| 2 | TROTWALKING | 缓慢的对角行走步态。速度较慢。 |
-| 3 | FREETROTTING | 自由对角步态。会自动根据速度调节步态，包括平衡站立。稳定性和速度兼具。 |
-| 4 | STANDING | 平衡站立。站立在原地并保持平衡。 |
-| 5 | BOUNDING | 跳跑步态。前后两对脚交替摆动，身体会自然前后俯仰。 |
-| 6 | PACING | 踱步步态。左右两对脚交替摆动，身体会自然左右侧倾。 |
-| 7 | PRONKING | 跳跃步态。四条腿一齐摆动、一齐落地。身体会上下跳跃。 |
-| 8 | WALKING | 行走步态。按照常规四足动物行走时的摆腿顺序。 |
-| 9 | GALLOPING | 疾驰步态。类似于马奔跑时的摆腿顺序。 |
-| 10 | BRISKTROTWALKING | 比 TROTWALKING 稍快的对角步态。 |
-| 11 | STATICWALKING | 准静态缓慢行走。 |
-| 12 | BRISKWALKING | 准静态竞走。 |
-| 13 | FASTWALKING | 准静态快速行走。 |
-| 14 | FREEWALKING | 自由准静态行走步态。会根据速度指令自动调节步态。 |
-| 15 | FREESTATIC | 自由静态步态。移动中保持静态稳定。会根据速度调节摆腿周期。 |
+| 0 | TROTTING | Diagonal gait. Good stability, moderate speed. |
+| 1 | TROTRUNNING | Diagonal running gait. Fastest speed. |
+| 2 | TROTWALKING | Slow diagonal walking gait. Slower speed. |
+| 3 | FREETROTTING | Free diagonal gait. Automatically adjusts gait based on speed, including balanced standing. Combines stability and speed. |
+| 4 | STANDING | Balanced standing. Stands in place maintaining balance. |
+| 5 | BOUNDING | Jumping run gait. Front and back leg pairs alternate, body naturally pitches. |
+| 6 | PACING | Pacing gait. Left and right leg pairs alternate, body naturally leans sideways. |
+| 7 | PRONKING | Jumping gait. All four legs swing and land together. Body jumps up and down. |
+| 8 | WALKING | Walking gait. Follows conventional quadruped walking leg sequence. |
+| 9 | GALLOPING | Galloping gait. Similar to horse running leg sequence. |
+| 10 | BRISKTROTWALKING | Slightly faster diagonal gait than TROTWALKING. |
+| 11 | STATICWALKING | Quasi-static slow walking. |
+| 12 | BRISKWALKING | Quasi-static race walking. |
+| 13 | FASTWALKING | Quasi-static fast walking. |
+| 14 | FREEWALKING | Free quasi-static walking gait. Automatically adjusts gait based on speed commands. |
+| 15 | FREESTATIC | Free static gait. Maintains static stability while moving. Adjusts swing period based on speed. |
 
-#### 摆腿轨迹类型
-| ID | 名称 | 描述 |
+#### Swing Trajectory Types
+| ID | Name | Description |
 | --- | --- | --- |
-| 0 | Efficient | 高效率的摆腿轨迹类型，更省电。 |
-| 1 | General | 通用的摆腿轨迹类型，适合大多数场景。 |
-| 2 | Avoid obstacle | 更适合跨越障碍物和上楼梯的摆腿轨迹类型。 |
-| 3 | Elegant | 一种看起来比较优雅的摆腿轨迹。 |
-| 4 | Compliant | 一种避免髋关节转动的摆腿轨迹。 |
+| 0 | Efficient | Energy-efficient swing trajectory type. |
+| 1 | General | General-purpose swing trajectory type, suitable for most scenarios. |
+| 2 | Avoid obstacle | Better suited for crossing obstacles and climbing stairs. |
+| 3 | Elegant | A more elegant-looking swing trajectory. |
+| 4 | Compliant | A swing trajectory that avoids hip joint rotation. |
 
-#### 地面模型
-| ID | 名称 | 描述 |
+#### Ground Models
+| ID | Name | Description |
 | --- | --- | --- |
-| 0 | HORIZEN | 保持身体水平，即 Roll 和 Picth 角度都为 0. |
-| 1 | OBSTACLE | 身体姿态自适应地形坡度。 |
-| 2 | STAIRS | 适合于上下楼梯。 |
-| 3 | SLOPE | 斜坡地形。 |
-| 4 | COMMON | 通用地形。 |
+| 0 | HORIZEN | Maintains horizontal body position, i.e., Roll and Pitch angles at 0. |
+| 1 | OBSTACLE | Body posture adapts to terrain slope. |
+| 2 | STAIRS | Suitable for climbing stairs. |
+| 3 | SLOPE | Sloped terrain. |
+| 4 | COMMON | General terrain. |
 
-#### 运动控制模式
+#### Motion Control Modes
 
-| ID | 名称 | 描述 |
+| ID | Name | Description |
 | --- | --- | --- |
-| 0 | OFF | 机器人停止工作，处于待机状态。 |
-| 1 | LIEDOWN | 站立并缓慢趴下。 |
-| 2 | RECOVERY_STAND | 从翻身的状态恢复并站立。 |
-| 3 | LOCOMOTION | 移动。 |
+| 0 | OFF | Robot stops working, in standby state. |
+| 1 | LIEDOWN | Stands and slowly lies down. |
+| 2 | RECOVERY_STAND | Recovers and stands from a flipped state. |
+| 3 | LOCOMOTION | Movement. |
 
+#### EStop States
 
-#### EStop 状态
-
-| Value | 描述 |
+| Value | Description |
 | --- | --- |
-| 0 | 正常状态。 |
-| 1 | 用户主动停止。 |
-| 2 | 因为与执行器相关的故障而自动停止。 | 
-| 4 | 因为其他故障而停止。例如身体翻倒。 | 
-| 8 | 因为发生[错误](#错误码)或者某些[警告](#警告码)而进入了保护状态。机器狗将自动趴下然后停止。用户可以通过主动 EStop 来退出该保护状态。| 
+| 0 | Normal state. |
+| 1 | User-initiated stop. |
+| 2 | Automatic stop due to actuator-related faults. |
+| 4 | Stop due to other faults, e.g., body rollover. |
+| 8 | Protection state due to [errors](#error-codes) or certain [warnings](#warning-codes). Robot will automatically lie down and stop. Users can exit this protection state through active EStop. |
 
-#### 错误码
+#### Error Codes
 
-| 数值 | 描述 |
+| Value | Description |
 | --- | --- |
-| 0x0000 | 没有错误。 |
-| 0x0001 | 错误的参数配置。 |
-| 0x0002 | 初始化 SBUS 接受器失败。 |
-| 0x0004 | 初始化 IMU 失败。 |
-| 0x0008 | 初始化 SPI 失败。 |
-| 0x0010 | 初始化 Ethecat 失败。 |
-| 0x0020 | SBUS 接受器断开。 |
-| 0x0040 | IMU 断开。 |
-| 0x0080 | SPI 通信断开。 |
-| 0x0100 | Ethercat 断开。 |
-| 0x0200 | 执行器掉线。 |
-| 0x0800 | 执行器错误。 |
-| 0x1000 | 电池保护。 |
+| 0x0000 | No error. |
+| 0x0001 | Invalid parameter configuration. |
+| 0x0002 | SBUS receiver initialization failed. |
+| 0x0004 | IMU initialization failed. |
+| 0x0008 | SPI initialization failed. |
+| 0x0010 | Ethercat initialization failed. |
+| 0x0020 | SBUS receiver disconnected. |
+| 0x0040 | IMU disconnected. |
+| 0x0080 | SPI communication lost. |
+| 0x0100 | Ethercat disconnected. |
+| 0x0200 | Actuator offline. |
+| 0x0800 | Actuator error. |
+| 0x1000 | Battery protection. |
 
-#### 警告码
+#### Warning Codes
 
-| 数值 | 描述 |
+| Value | Description |
 | --- | --- |
-| 0x00000000 | 没有警告。 |
-| 0x00000001 | 初始化 BMS 失败。 |
-| 0x00000002 | 没有 BMS。 |
-| 0x00000004 | 未知的 BMS 类型。 |
-| 0x00000008 | 读取 SBUS 数据失败。 |
-| 0x00000010 | 读取 IMU 数据失败。 |
-| 0x00000020 | 读取 SPI 数据失败。 |
-| 0x00000040 | 读取 Ethercat 数据失败。 |
-| 0x00000080 | 无效的 SPI 数据。 |
-| 0x00000100 | 执行器过热。 |
-| 0x00000200 | 电流过高。 |
-| 0x00000400 | 动作过于激烈。 |
-| 0x00000800 | 有执行器报警。 |
-| 0x00001000 | 身体上下翻倒。 |
-| 0x00002000 | 不能站立。 |
-| 0x00004000 | 执行器回零检查动作超时。 |
-| 0x00008000 | 执行器将要过热。 |
-| 0x00010000 | 电量不足。 |
-| 0x00020000 | 遥控器失联。 |
-| 0x00040000 | 执行器报警，需要休息一会才能继续使用。 |
-| 0x00080000 | 检测到身体发生碰撞。朝向碰撞方向的速度指令将被限制，需要发送反方向（包括 0）的速度指令来解除限制。 |
-| 0x00100000 | 将要放生碰撞。指令速度可能会被限制。 |
+| 0x00000000 | No warning. |
+| 0x00000001 | BMS initialization failed. |
+| 0x00000002 | No BMS. |
+| 0x00000004 | Unknown BMS type. |
+| 0x00000008 | Failed to read SBUS data. |
+| 0x00000010 | Failed to read IMU data. |
+| 0x00000020 | Failed to read SPI data. |
+| 0x00000040 | Failed to read Ethercat data. |
+| 0x00000080 | Invalid SPI data. |
+| 0x00000100 | Actuator overheating. |
+| 0x00000200 | Current too high. |
+| 0x00000400 | Movement too aggressive. |
+| 0x00000800 | Actuator warning. |
+| 0x00001000 | Body flipped upside down. |
+| 0x00002000 | Unable to stand. |
+| 0x00004000 | Actuator zero-position check timeout. |
+| 0x00008000 | Actuator approaching overheat. |
+| 0x00010000 | Low battery. |
+| 0x00020000 | Remote controller disconnected. |
+| 0x00040000 | Actuator warning, needs rest before continued use. |
+| 0x00080000 | Body collision detected. Speed commands toward collision direction will be limited, requiring reverse direction (including 0) commands to remove limitation. |
+| 0x00100000 | Imminent collision. Command speeds may be limited. |
 
-#### 遥控器类型
+#### Controller Types
 
-| 字段 | 类型 | 描述 |
+| Field | Type | Description |
 | --- | --- | --- |
-| 1 | SBUS | SBUS 遥控器，可以控制主要的几个动作、速度、身高等大多数功能。 |
-| 2 | ROS/WIFI | ROS 控制器，或者 Wifi 控制器。具备完整的遥控功能。 |
-| 3 | LEASH | 仅仅是一根狗绳。可以控制速度，包括转弯，还可以通过按压机器狗使其趴下。 |
+| 1 | SBUS | SBUS controller, can control main actions, speed, body height, and most functions. |
+| 2 | ROS/WIFI | ROS controller or Wifi controller. Has complete control functionality. |
+| 3 | LEASH | Just a leash. Can control speed, including turning, and can make robot lie down by pressing. |
+
