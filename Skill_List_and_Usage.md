@@ -484,11 +484,9 @@ Example, navigate to position (1.0, 0.0) on the map:
   },
   "xy_goal_tolerance": 0.1,
   "yaw_goal_tolerance": 0.5,
-  "max_vel": {
-    "max_vx": 0.35,
-    "max_vy": 0.12,
-    "max_wz": 3.15,
-  }
+  "max_vx": 0.35,
+  "max_vy": 0.12,
+  "max_wz": 3.15
 }
 ```
 
