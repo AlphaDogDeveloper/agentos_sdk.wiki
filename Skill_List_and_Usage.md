@@ -11,6 +11,7 @@
 #### Basic Skills
 
 - [alphadog](#alphadog): Basic data information of the robot dog, including battery level, odometry, motion control status, and more.
+- [object_model](#object_model): Maintains the world-model object map and provides object pose and availability queries.
 - [do_action](#do_action): Executes native actions such as standing, lying down, (preparing to) move, dancing, and other actions.
 - [set_motion_params](#set_motion_params): Sets motion parameters, such as movement speed, leg lift height, and gait during movement.
 - [set_volume](#set_volume): Sets the speaker volume.
@@ -192,6 +193,54 @@ Published Topics
 | gait | int32 | N/A | [gait](https://github.com/AlphaDogDeveloper/agentos_sdk/wikis/Motion_Control_Parameters#motion-gaits) |
 | standing | bool | N/A | Whether the robot dog is currently in a four-legged standing position |
 
+
+[&uarr;Go Back](#basic-skills)
+
+##### object_model
+
+The `object_model` skill maintains the robot's world-model object map. It records fixed landmarks such as the charging pile or pet world, and exposes query/update APIs for other skills.
+
+Published Services
+
+| Service | Purpose | Service Definition |
+| --- | --- | --- |
+| /world_model/object_model/get_object_pose | Get the estimated pose of an object by object ID | [agent_msgs/GetObjectPose](#agent_msgsgetobjectpose) |
+
+Published Topics
+
+| Topic | Purpose | Message Definition |
+| --- | --- | --- |
+| /world_model/object_model/charging_pose | Estimated charging pose published by the object model | [geometry_msgs/PoseStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/PoseStamped.html) |
+| /world_model/object_model/available_objects | Object IDs whose pose estimate is currently available | [agent_msgs/Int64Array](#agent_msgsint64array) |
+
+###### agent_msgs/GetObjectPose
+
+Request
+
+| Field | Type | Description |
+| --- | --- | --- |
+| id | int64 | Object ID to query. Common IDs include `DEFAULT_HOME = -1`, `CHARGING_PILE = 0`, and `PET_WORLD = 1`. |
+
+Response
+
+| Field | Type | Description |
+| --- | --- | --- |
+| cluster_id | int64 | Selected cluster ID for the returned object pose. `-1` means the object exists but no valid cluster is available. |
+| object_id | int64 | Actual object ID used in the response. When querying `CHARGING_PILE`, the implementation may return `PET_WORLD` if that estimate is preferred. |
+| object_pose | [geometry_msgs/PoseStamped](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/PoseStamped.html) | Estimated object pose in the `map` frame |
+| result | int64 | Query result. Non-zero means success, `0` means failure |
+
+###### agent_msgs/Int64Array
+
+| Field | Type | Description |
+| --- | --- | --- |
+| values | int64[] | List of object IDs |
+
+**Tips**:
+
+- `get_object_pose` returns poses in the `map` frame.
+- `available_objects` is latched/transient topics, so new subscribers can receive the latest published state immediately.
+- Object IDs are defined in `agent_msgs/public_params.h`. Frequently used IDs are `DEFAULT_HOME = -1`, `CHARGING_PILE = 0`, `PET_WORLD = 1`.
 
 [&uarr;Go Back](#basic-skills)
 
@@ -534,7 +583,6 @@ Style List:
 | Outdoor | - | - | - |
 
 [&uarr;Go Back](#basic-skills)
-
 
 
 
