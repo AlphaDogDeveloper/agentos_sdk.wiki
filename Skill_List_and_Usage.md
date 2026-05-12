@@ -539,6 +539,20 @@ Example, navigate to position (1.0, 0.0) on the map:
 }
 ```
 
+Published Topics
+
+| Topic | Purpose | Message Definition |
+| --- | --- | --- |
+| /agent_skill/do_nav/velocity_decay | Get the current navigation velocity decay level | std_msgs::Float32 |
+
+Published Services
+
+| Service | Purpose | Service Definition |
+| --- | --- | --- |
+| /agent_skill/do_nav/set_velocity_decay | Set the navigation velocity decay level, for example `rosservice call /agent_skill/do_nav/set_velocity_decay "{data: 1.0}"` | agent_msgs::SetFloat32 |
+
+**Note**: A navigation velocity decay level of 1.0 means no speed reduction. The default level is 0.5. Setting it below 0.5 is not recommended because navigation may be too slow.
+
 [&uarr;Go Back](#basic-skills)
 
 ##### do_dog_behavior
@@ -583,9 +597,6 @@ Style List:
 | Outdoor | - | - | - |
 
 [&uarr;Go Back](#basic-skills)
-
-
-
 
 
 
